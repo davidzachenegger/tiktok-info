@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoClips Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 48px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f0f10;
+      color: #f4f4f5;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+    p { color: #d4d4d8; }
+    nav { margin-top: 24px; display: flex; gap: 16px; }
+    a { color: #ffffff; text-underline-offset: 4px; }
+    .box {
+      margin-top: 24px;
+      padding: 16px;
+      background: #09090b;
+      border: 1px solid #3f3f46;
+      border-radius: 8px;
+    }
+    code {
+      display: block;
+      word-break: break-all;
+      color: #e4e4e7;
+      margin: 8px 0 12px;
+      font-size: 0.9rem;
+    }
+    button {
+      background: #ffffff;
+      color: #09090b;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AutoClips Studio</h1>
+    <p>
+      AutoClips Studio is a personal automation tool used exclusively to upload
+      short-form videos as drafts to the owner's own TikTok account via the
+      official TikTok Content Posting API.
+    </p>
+    <p>
+      This service is not intended for public registration or third-party users.
+    </p>
+
+    <div id="auth-result" class="box" hidden>
+      <strong id="auth-label"></strong>
+      <code id="auth-value"></code>
+      <button id="copy-btn" type="button">Copy code</button>
+    </div>
+
+    <nav>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const error = params.get("error_description") || params.get("error");
+
+    if (code || error) {
+      document.getElementById("auth-label").textContent = code
+        ? "Authorization code (only shown locally in your browser):"
+        : "Authorization error:";
+      document.getElementById("auth-value").textContent = code || error;
+      document.getElementById("auth-result").hidden = false;
+
+      const copyBtn = document.getElementById("copy-btn");
+      if (code) {
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(code).then(() => {
+            copyBtn.textContent = "Copied";
+          });
+        });
+      } else {
+        copyBtn.hidden = true;
+      }
+    }
+  </script>
+</body>
+</html>
